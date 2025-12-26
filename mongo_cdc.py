@@ -50,7 +50,6 @@ def cdc_kafka():
                     "event": "insert",
                     "document": change["fullDocument"]
                 }
-                print("inserted : ", output)
 
             elif event_type == "update":
                 output = {
@@ -58,17 +57,16 @@ def cdc_kafka():
                     "document": change.get("fullDocument"),
                     "updateDescription": change.get("updateDescription")
                 }
-                print("updated : ", output)
 
             elif event_type == "delete":
                 output = {
                     "event": "delete",
                     "documentKey": change["documentKey"]
                 }
-                print("deleted : ", output)
 
             doc=json.dumps(output, cls=CustomEncoder)
             producer.send(topic_name, doc)
+            print(doc)
             producer.flush()
 
     except Exception as e:
